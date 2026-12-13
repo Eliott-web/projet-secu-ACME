@@ -7,9 +7,17 @@ Difficile · 20 min · 3 pts · TP5
 
 ## Prérequis
 
-DVWA doit être accessible sur `http://127.0.0.1:4280/`. Pour la comparaison
+DVWA doit être accessible sur `http://127.0.0.1:8088/`. Pour la comparaison
 des réponses, garde une session connectée dans ton navigateur ; la requête
 faite avec `curl` ne doit contenir aucun cookie de session.
+
+Depuis la racine du dépôt, crée les fichiers de traces :
+
+```bash
+cd mission-05
+mkdir -p traces
+touch traces/05-dvwa-sans-session.txt traces/05-acces.tsv traces/05-rapport.md
+```
 
 ## Objectif
 
@@ -39,6 +47,19 @@ d'appartenance.
   `contenu`. Un résultat `401` ou `403` n'indique pas le même comportement
   qu'un `200`.
 
+## Commandes de collecte
+
+La première commande enregistre les en-têtes HTTP sans suivre la redirection.
+La seconde met toutes les entrées JSON en colonnes ; à toi d'identifier le cas
+qui enfreint la politique.
+
+```bash
+curl --noproxy '*' -sS --max-time 10 -D - -o /dev/null \
+  http://127.0.0.1:8088/index.php | tee traces/05-dvwa-sans-session.txt
+jq -r '.[] | [.case, (.session // "aucune"), .owner, .panier, .status, .contenu] | @tsv' \
+  preuves_fourni/acces-paniers.json | tee traces/05-acces.tsv
+```
+
 ## Rapport à remettre
 
 ### Comparaison DVWA
@@ -54,7 +75,9 @@ d'appartenance.
 |---|---|---|---|---|
 | | | | | |
 
-Ajoute tes preuves dans `validation.html`.
+Reporte tes observations dans `traces/05-rapport.md`. `validation.html` sert
+uniquement à l'entraînement autonome ; pour une remise notée, joins les
+fichiers de traces et ce rapport.
 
 **Question de validation :** quel identifiant de cas ACME ressort de ton
 analyse, au format A suivi d'un chiffre ?

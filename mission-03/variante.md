@@ -8,6 +8,8 @@ Dans le deuxième terminal, démarre la capture. Une fois qu’elle a démarré,
 tu as 30 secondes pour lancer les trois requêtes dans un troisième terminal.
 
 ```bash
+mkdir -p traces
+touch traces/acme.pcapng traces/02-http.tsv
 sudo tshark -i lo -f 'tcp port 8088' -a duration:30 -w - > traces/acme.pcapng
 ```
 

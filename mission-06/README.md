@@ -1,4 +1,4 @@
-# Mission 06 · Chronologie d'incident
+# Mission 06 · Chronologie et limites de preuve
 
 Difficile · 20 min · 4 pts · TP6
 
@@ -15,6 +15,14 @@ Le fichier `preuves_fourni/incident.tsv` est un tableau séparé par des
 tabulations. Ses colonnes sont : heure, source, identifiant de trace, action,
 ressource.
 
+Depuis la racine du dépôt, prépare les fichiers de ton rapport :
+
+```bash
+cd mission-06
+mkdir -p traces
+touch traces/06-chronologie.tsv traces/06-rapport.md
+```
+
 ## Travail demandé
 
 1. Isole les événements de la trace `web-42` et classe-les par heure.
@@ -25,9 +33,14 @@ ressource.
    pare-feu. Cite-les avec leur heure.
 4. Formule la décision du pare-feu pour `web-42` et explique brièvement
    pourquoi une ligne `ALLOW` d'une autre trace ne change pas cette conclusion.
+5. Indique si ces journaux prouvent une compromission ou un pivot vers le
+   réseau interne. Si non, précise quel type de preuve manque et nomme une
+   mesure de segmentation qui limiterait un tel pivot.
 
 Tu peux utiliser un éditeur de texte, un tableur ou des outils en ligne de
-commande. Aucune commande complète n'est fournie pour cette mission.
+commande. Copie les lignes retenues dans `traces/06-chronologie.tsv` et
+rédige tes conclusions dans `traces/06-rapport.md`. Aucune commande complète
+n'est fournie pour cette mission.
 
 ## Rapport à remettre
 
@@ -45,14 +58,16 @@ commande. Aucune commande complète n'est fournie pour cette mission.
 | Pare-feu | | | |
 | Ligne `ALLOW` | | | |
 
-Ajoute tes preuves dans `validation.html`.
+Reporte tes conclusions et preuves dans `traces/06-rapport.md`.
+`validation.html` sert uniquement à l'entraînement autonome ; pour une remise
+notée, joins le rapport et la chronologie.
 
 **Question de validation :** quelle décision du pare-feu figure sur la ligne de
 la trace `web-42` ?
 
 **Barème :** flag 1 pt ; chronologie complète 1 pt ; vérification de
-l'identifiant réel de la ligne `ALLOW` 1 pt ; deux lignes probantes avec
-leurs heures 1 pt.
+l'identifiant réel de la ligne `ALLOW` 1 pt ; décision, limites des preuves et
+défense adaptées 1 pt.
 
 ## Variante pratique
 

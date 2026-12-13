@@ -23,7 +23,8 @@ Depuis la racine du dépôt :
 ```bash
 cd mission-01
 mkdir -p traces
-grep -nEi 'contact|\.jpg' preuves_fourni/vitrine.html
+touch traces/01-contact.txt traces/01-auteur.txt traces/01-rapport.md
+grep -nEi 'contact|\.jpg' preuves_fourni/vitrine.html | tee traces/01-contact.txt
 exiftool -Artist -s3 preuves_fourni/facade-acme.jpg | tee traces/01-auteur.txt
 ```
 
@@ -37,7 +38,10 @@ La commande `grep` localise le contact et le nom de l'image dans la page ;
 | | | |
 | | | |
 
-Ajoute tes preuves dans la mission correspondante de `validation.html`.
+Complète ce tableau dans `traces/01-rapport.md`.
+
+Pour t'entraîner, ajoute tes preuves dans `validation.html`. Pour une remise
+notée, joins le tableau rempli et les fichiers de traces.
 
 **Question de validation :** quel nom complet apparaît dans le champ *Artist*
 du JPEG ?

@@ -65,7 +65,7 @@ officiel de DVWA.
 
 Les missions 04 et 05 utilisent DVWA, qui est distinct de Juice Shop utilisé
 dans les TP4 et TP5. Si DVWA est déjà disponible sur
-[127.0.0.1:4280](http://127.0.0.1:4280/), passe directement à la vérification
+[127.0.0.1:8088](http://127.0.0.1:8088/), passe directement à la vérification
 ci-dessous. Sinon, réalise les étapes suivantes **avant l'examen**, pendant
 que le téléchargement d'images est encore possible.
 
@@ -84,17 +84,27 @@ docker compose pull
 
 Les images nécessaires sont `ghcr.io/digininja/dvwa:latest` et `mariadb:10`.
 
-Dans `compose.yml`, remplace `pull_policy: always` par
-`pull_policy: missing`. Cela permet de redémarrer DVWA sans tenter de
-télécharger des images pendant l'examen hors ligne. Démarre ensuite le labo :
+Dans `compose.yml`, règle le port publié sur
+`127.0.0.1:8088:80` (au lieu du port par défaut `4280`) et remplace
+`pull_policy: always` par `pull_policy: missing`. Cela garde DVWA accessible
+uniquement depuis la VM et permet de le redémarrer sans télécharger d'images
+pendant l'examen hors ligne. Le bloc du service `dvwa` doit contenir :
+
+```yaml
+pull_policy: missing
+ports:
+  - 127.0.0.1:8088:80
+```
+
+Démarre ensuite le labo :
 
 ```bash
 docker compose up -d --pull never
 docker compose ps
 ```
 
-Le Compose officiel publie DVWA uniquement sur la boucle locale, au port
-4280. Ouvre [http://127.0.0.1:4280/setup.php](http://127.0.0.1:4280/setup.php),
+Le Compose doit publier DVWA uniquement sur la boucle locale, au port 8088.
+Ouvre [http://127.0.0.1:8088/setup.php](http://127.0.0.1:8088/setup.php),
 clique sur **Create / Reset Database**, puis connecte-toi avec le compte
 initial `admin` / `password`. Dans **DVWA Security**, vérifie que tu peux
 sélectionner les niveaux **Low**, **Medium** et **Impossible**. N'expose pas
@@ -111,9 +121,14 @@ utilise les liens « Mission suivante ». Chaque mission
 contient ses consignes, les commandes à lancer et les preuves à rendre.
 
 Ouvre `validation.html` **dans ton navigateur depuis le dépôt cloné** pour
-le chrono, la validation des six flags et l’export Markdown du rapport.
-Les questions courtes se trouvent aussi dans les README. La validation
-dans le navigateur est conçue pour l’entraînement autonome.
+le chrono, la vérification des six réponses et l’export Markdown du rapport.
+Les questions courtes se trouvent aussi dans les README. Cette page sert à
+l’entraînement autonome : son code contient les réponses et les flags. Ne la
+distribue pas dans le dossier élève d’un examen noté ; utilise les rapports
+remis pour la correction. Pour l'épreuve, complète les rapports indiqués dans
+chaque mission et remets le dossier `traces/`. L'export d'entraînement produit
+`rapport_examen_securite.md` ; il n'y a pas de fichier `validation.md` fourni
+dans le dépôt.
 
 ## Missions
 
@@ -133,6 +148,8 @@ Les variantes des missions [02](mission-02/variante.md),
 un [serveur de test local](lab-local/README.md) et s’enchaînent dans cet ordre.
 Elles servent à générer ta propre capture et ton journal HTTP.
 Prévois 40 minutes supplémentaires si tu les fais en plus du sujet principal.
+Le serveur optionnel `lab-local` utilise lui aussi le port 8088 : arrête DVWA
+avant de lancer ce serveur, et arrête-le avant de redémarrer DVWA.
 
 Les fichiers produits dans les dossiers `traces/` sont ignorés par Git.
 # projet-secu-ACME

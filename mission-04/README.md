@@ -7,9 +7,18 @@ Intermédiaire · 24 min · 4 pts · TP4
 
 ## Prérequis
 
-DVWA doit être démarré sur `http://127.0.0.1:4280/`. Connecte-toi avec le
+DVWA doit être démarré sur `http://127.0.0.1:8088/`. Connecte-toi avec le
 compte local `admin` / `password`. Ouvre les outils de développement du
 navigateur et sélectionne l'onglet *Réseau*.
+
+Depuis la racine du dépôt, prépare le fichier où tu conserveras tes
+observations et preuves :
+
+```bash
+cd mission-04
+mkdir -p traces
+touch traces/04-observations.md
+```
 
 ## Objectif
 
@@ -51,7 +60,9 @@ traitement appliqué aux deux valeurs du niveau *Impossible*. Le fichier source
 | `1` | | |
 | `abc` | | |
 
-Ajoute les preuves et tes résultats dans `validation.html`.
+Reporte les observations et les lignes du code source dans
+`traces/04-observations.md`. `validation.html` sert uniquement à
+l'entraînement autonome ; pour une remise notée, joins ce fichier de rapport.
 
 **Question de validation :** quelle méthode HTTP vois-tu à la soumission au
 niveau *Medium* ?

@@ -26,6 +26,7 @@ Depuis la racine du dépôt, exécute :
 ```bash
 cd mission-02
 mkdir -p traces
+touch traces/02-ports.tsv traces/02-filtered.txt traces/02-rapport.md
 {
   printf 'IP\tPort/protocole\tService\tProduit/version\n'
   awk '/^Nmap scan report for / { hote=$NF }
@@ -36,7 +37,7 @@ mkdir -p traces
        }' preuves_fourni/inventaire.nmap
 } | tee traces/02-ports.tsv
 grep -nE '^Nmap scan report for |^[0-9]+/tcp[[:space:]]+filtered' \
-  preuves_fourni/inventaire.nmap
+  preuves_fourni/inventaire.nmap | tee traces/02-filtered.txt
 ```
 
 Dans le résultat de Nmap, chaque en-tête `Nmap scan report for` annonce
@@ -48,8 +49,10 @@ l'hôte auquel se rapportent les lignes suivantes.
 |---|---|---|---|
 | | | | |
 
-Ajoute la ligne filtrée avec son IP et son port, puis colle tes preuves dans
-`validation.html`.
+Ajoute la ligne filtrée avec son IP et son port, puis complète le tableau dans
+`traces/02-rapport.md`. Pour t'entraîner, colle tes preuves dans
+`validation.html` ; pour une remise notée, joins le rapport et les fichiers de
+traces.
 
 **Question de validation :** sur quel port TCP ouvert l'inventaire identifie-t-il
 nginx ? Saisis le numéro seul.

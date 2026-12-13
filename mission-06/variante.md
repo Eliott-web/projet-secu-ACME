@@ -7,6 +7,8 @@ Après la [variante 03](../mission-03/variante.md), garde le même serveur en co
 Retrouve les dernières entrées du serveur correspondant aux trois chemins.
 
 ```bash
+mkdir -p traces
+touch traces/03-journal.txt
 grep -E '"GET (/|/etat\.txt|/rapport-inexistant\.txt) HTTP/[0-9.]+" [0-9]{3} ' \
   traces/serveur.log | tail -n 3 | tee traces/03-journal.txt
 ```

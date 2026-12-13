@@ -45,7 +45,7 @@ pre code { padding: 0; overflow-wrap: normal; }
 <div class="toolbar">
 <strong id="remaining" aria-label="Temps restant">02:00:00</strong>
 <button id="start" type="button">Démarrer le chrono</button>
-<span id="progress" role="status">0 / 6 flags</span>
+<span id="progress" role="status">0 / 6 réponses</span>
 <button id="export" class="secondary" type="button">Exporter le rapport (.md)</button>
 </div>
 <section aria-labelledby="prep"><h2 id="prep">Tableau de validation</h2>
@@ -74,7 +74,7 @@ pre code { padding: 0; overflow-wrap: normal; }
 <h2>06. Chronologie d’incident</h2><p class="meta">Difficile · 20 min · 4 pts · TP6</p>
 <p class="question">Quelle décision du pare-feu figure sur la ligne de la trace web-42 ?</p>
 </section>
-<noscript><p>Active JavaScript pour le chrono, la validation des flags et l’export Markdown.</p></noscript>
+<noscript><p>Active JavaScript pour le chrono, la vérification des réponses et l’export Markdown.</p></noscript>
 </main>
 <script>
 const missions = [...document.querySelectorAll('.mission')];
@@ -105,7 +105,7 @@ function persist() {
 
 function updateProgress() {
   const count = missions.filter(mission => state.solved[mission.dataset.id]).length;
-  progress.textContent = count + ' / ' + missions.length + ' flags';
+  progress.textContent = count + ' / ' + missions.length + ' réponses';
 }
 
 function updateTime() {
@@ -128,7 +128,7 @@ for (const mission of missions) {
   form.innerHTML = `
     <label for="answer-${id}"></label>
     <div class="row"><input id="answer-${id}" type="text" required autocomplete="off">
-    <button type="submit">Valider le flag</button></div>
+    <button type="submit">Vérifier la réponse</button></div>
     <output role="status"></output>`;
   form.querySelector('label').textContent = mission.querySelector('.question').textContent;
   mission.querySelector('.question').replaceWith(form);
@@ -170,7 +170,7 @@ start.addEventListener('click', () => {
 });
 
 document.querySelector('#export').addEventListener('click', () => {
-  const lines = ['# ACME · Validation des missions', '', 'Flags validés · ' + progress.textContent, ''];
+  const lines = ['# ACME · Validation des missions', '', 'Réponses validées · ' + progress.textContent, ''];
   for (const mission of missions) {
     const id = mission.dataset.id;
     lines.push('## ' + mission.querySelector('h2').textContent, '',
