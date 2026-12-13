@@ -7,7 +7,7 @@ Difficile · 20 min · 3 pts · TP5
 
 ## Prérequis
 
-DVWA doit être accessible sur `http://127.0.0.1:8088/`. Pour la comparaison
+DVWA doit être accessible sur `http://127.0.0.1:4280/`. Pour la comparaison
 des réponses, garde une session connectée dans ton navigateur ; la requête
 faite avec `curl` ne doit contenir aucun cookie de session.
 

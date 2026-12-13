@@ -7,7 +7,7 @@ Intermédiaire · 24 min · 4 pts · TP4
 
 ## Prérequis
 
-DVWA doit être démarré sur `http://127.0.0.1:8088/`. Connecte-toi avec le
+DVWA doit être démarré sur `http://127.0.0.1:4280/`. Connecte-toi avec le
 compte local `admin` / `password`. Ouvre les outils de développement du
 navigateur et sélectionne l'onglet *Réseau*.
 
