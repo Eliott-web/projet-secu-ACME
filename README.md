@@ -5,14 +5,110 @@ Six missions, six flags et un barème sur 20.
 
 ## Préparation
 
-Clone le dépôt dans Kali. Commence par le README de la mission 01, puis
-utilise les liens « Mission suivante ». Chaque mission contient ses consignes,
-les commandes à lancer et les preuves à rendre.
+Utilise la VM Kali des TP. Docker est normalement déjà installé : vérifie les
+prérequis ci-dessous et n'installe que ce qui manque. Fais ces vérifications
+et télécharge les images Docker avant l'examen ; l'examen se déroule sans
+accès à Internet.
 
-Pour les missions 04 et 05, démarre ton DVWA dans un clone séparé et
-connecte-toi sur [127.0.0.1:4280](http://127.0.0.1:4280/). Si ton
-instance utilise un autre port local, adapte la commande de la mission 05.
-Les autres missions utilisent les fichiers fournis dans leurs dossiers.
+### Vérifier et installer les outils
+
+Vérifie les commandes utilisées par le sujet :
+
+```bash
+for cmd in git exiftool tshark jq curl python3 ss; do
+  if command -v "$cmd" >/dev/null 2>&1; then
+    printf 'OK       %s\n' "$cmd"
+  else
+    printf 'MANQUANT %s\n' "$cmd"
+  fi
+done
+```
+
+Si une ou plusieurs commandes manquent, installe les paquets correspondants
+dans Kali :
+
+```bash
+sudo apt update
+sudo apt install -y git libimage-exiftool-perl tshark jq curl python3 iproute2
+```
+
+`ss` est fourni par `iproute2`. `grep`, `awk` et Bash sont normalement déjà
+présents dans Kali.
+
+### Vérifier Docker et Docker Compose
+
+```bash
+docker --version
+docker compose version
+docker image ls
+```
+
+Si Docker n'est pas installé, utilise les paquets de Kali :
+
+```bash
+sudo apt update
+sudo apt install -y docker.io
+sudo systemctl enable --now docker
+sudo usermod -aG docker "$USER"
+```
+
+Si Docker est installé mais ne répond pas, démarre le service avec
+`sudo systemctl enable --now docker`. Déconnecte-toi puis reconnecte-toi pour
+que l'ajout au groupe Docker soit effectif. Vérifie ensuite que
+`docker compose version` fonctionne. Si la commande Compose v2 manque,
+installe le plugin Compose v2 en suivant la
+[documentation officielle Docker](https://docs.docker.com/compose/install/linux/).
+La commande historique `docker-compose` seule ne suffit pas pour le Compose
+officiel de DVWA.
+
+### Préparer DVWA pour les missions 04 et 05
+
+Les missions 04 et 05 utilisent DVWA, qui est distinct de Juice Shop utilisé
+dans les TP4 et TP5. Si DVWA est déjà disponible sur
+[127.0.0.1:4280](http://127.0.0.1:4280/), passe directement à la vérification
+ci-dessous. Sinon, réalise les étapes suivantes **avant l'examen**, pendant
+que le téléchargement d'images est encore possible.
+
+Clone le dépôt officiel et télécharge les images :
+
+```bash
+cd ~
+if [ -d "$HOME/DVWA/.git" ]; then
+  cd "$HOME/DVWA"
+else
+  git clone https://github.com/digininja/DVWA.git "$HOME/DVWA"
+  cd "$HOME/DVWA"
+fi
+docker compose pull
+```
+
+Les images nécessaires sont `ghcr.io/digininja/dvwa:latest` et `mariadb:10`.
+
+Dans `compose.yml`, remplace `pull_policy: always` par
+`pull_policy: missing`. Cela permet de redémarrer DVWA sans tenter de
+télécharger des images pendant l'examen hors ligne. Démarre ensuite le labo :
+
+```bash
+docker compose up -d --pull never
+docker compose ps
+```
+
+Le Compose officiel publie DVWA uniquement sur la boucle locale, au port
+4280. Ouvre [http://127.0.0.1:4280/setup.php](http://127.0.0.1:4280/setup.php),
+clique sur **Create / Reset Database**, puis connecte-toi avec le compte
+initial `admin` / `password`. Dans **DVWA Security**, vérifie que tu peux
+sélectionner les niveaux **Low**, **Medium** et **Impossible**. N'expose pas
+DVWA sur le réseau de l'école ou sur Internet.
+
+Vérifie enfin que les images sont présentes avec `docker image ls` et que la
+page DVWA s'ouvre. Pendant l'examen, ne lance pas `docker compose pull`.
+Pendant l'examen, aucun site Internet public n'est autorisé ; seules les
+cibles locales du sujet sont utilisées. GitHub et le registre d'images
+Docker servent uniquement à préparer la VM avant l'examen.
+
+Depuis le dépôt du projet cloné, commence par le README de la mission 01, puis
+utilise les liens « Mission suivante ». Chaque mission
+contient ses consignes, les commandes à lancer et les preuves à rendre.
 
 Ouvre `validation.html` **dans ton navigateur depuis le dépôt cloné** pour
 le chrono, la validation des six flags et l’export Markdown du rapport.

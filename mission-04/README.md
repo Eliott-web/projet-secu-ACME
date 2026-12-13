@@ -2,26 +2,59 @@
 
 Intermédiaire · 24 min · 4 pts · TP4
 
-[Mission précédente](../mission-03/README.md) · [Accueil du parcours](../README.md) · [Mission suivante](../mission-05/README.md)
+[Mission précédente](../mission-03/README.md) · [Accueil](../README.md) ·
+[Mission suivante](../mission-05/README.md)
 
-## Manipulation
+## Prérequis
 
-1. Ouvre l’onglet *Réseau* du navigateur. Dans *DVWA Security*, choisis *Low*. Ouvre *SQL Injection* et soumets l’ID ordinaire `1`.
-2. Passe à *Medium*, retourne dans *SQL Injection*, sélectionne `1` et soumets le formulaire. Pour ces deux essais, relève la méthode HTTP, le chemin, l’emplacement du champ `id` et le statut.
-3. Passe à *Impossible* et utilise le formulaire normal. Consigne si une fiche s’affiche pour `1` puis pour `abc`. Le `grep` ci-dessous, à lancer à la racine de ton fork DVWA, sert à retrouver les lignes de traitement à joindre.
+DVWA doit être démarré sur `http://127.0.0.1:4280/`. Connecte-toi avec le
+compte local `admin` / `password`. Ouvre les outils de développement du
+navigateur et sélectionne l'onglet *Réseau*.
 
-## Commandes
+## Objectif
 
-Exécute cette commande depuis la racine de ton clone DVWA.
+Comparer les requêtes et les résultats de la page *SQL Injection* selon le
+niveau de sécurité de DVWA.
 
-```bash
-grep -nE 'is_numeric|prepare\(|bindParam' vulnerabilities/sqli/source/impossible.php
-```
+## Travail demandé
 
-## Résultat à rendre
+1. Dans *DVWA Security*, choisis *Low*. Dans *SQL Injection*, soumets l'ID
+   ordinaire `1`. Note la méthode HTTP, le chemin, l'emplacement du champ `id`
+   et le statut de la réponse.
+2. Passe au niveau *Medium*, soumets de nouveau `1` et relève les mêmes
+   informations.
+3. Passe au niveau *Impossible*. Avec le formulaire normal, teste `1`, puis
+   `abc`. Note si une fiche s'affiche pour chaque valeur.
+4. Dans le code de la version de DVWA utilisée, trouve les lignes qui
+   valident l'entrée et préparent la requête. Joins-les comme preuve.
 
-Quelle méthode HTTP vois-tu à la soumission au niveau Medium ?
+## Indice
 
-Ajoute tes preuves à la mission correspondante dans `validation.html`.
+Compare l'endroit où se trouve `id` dans la requête (URL ou corps) et le
+traitement appliqué aux deux valeurs du niveau *Impossible*. Le fichier source
+à examiner est
+`vulnerabilities/sqli/source/impossible.php`.
 
-**Barème.** Flag 1 pt. Traces Low et Medium 2 pts. Deux résultats Impossible avec une preuve 1 pt.
+## Rapport à remettre
+
+### Observations HTTP
+
+| Niveau | Méthode | Chemin | Emplacement du champ `id` | Statut |
+|---|---|---|---|---|
+| Low | | | | |
+| Medium | | | | |
+
+### Résultats au niveau Impossible
+
+| Valeur testée | Une fiche s'affiche ? | Preuve |
+|---|---|---|
+| `1` | | |
+| `abc` | | |
+
+Ajoute les preuves et tes résultats dans `validation.html`.
+
+**Question de validation :** quelle méthode HTTP vois-tu à la soumission au
+niveau *Medium* ?
+
+**Barème :** flag 1 pt ; traces Low et Medium 2 pts ; deux résultats
+*Impossible* avec une preuve 1 pt.

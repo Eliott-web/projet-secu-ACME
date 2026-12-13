@@ -1,36 +1,63 @@
-# Mission 05 · Contrôle d’accès
+# Mission 05 · Contrôle d'accès
 
 Difficile · 20 min · 3 pts · TP5
 
-[Mission précédente](../mission-04/README.md) · [Accueil du parcours](../README.md) · [Mission suivante](../mission-06/README.md)
+[Mission précédente](../mission-04/README.md) · [Accueil](../README.md) ·
+[Mission suivante](../mission-06/README.md)
 
-## Manipulation
+## Prérequis
 
-1. Sur DVWA local, relève le statut et l’en-tête de redirection de la page d’accueil avec `curl` sans session. Ouvre ensuite la même page dans ton navigateur déjà connecté et note le statut de la requête document.
-2. Filtre le JSON de la boutique ACME. La politique réserve chaque panier à son propriétaire. Rends le cas incompatible avec cette politique, avec le statut et l’indication sur le contenu.
+DVWA doit être accessible sur `http://127.0.0.1:4280/`. Pour la comparaison
+des réponses, garde une session connectée dans ton navigateur ; la requête
+faite avec `curl` ne doit contenir aucun cookie de session.
 
-## Commandes
+## Objectif
 
-Depuis la racine du dépôt du cours, place-toi dans `mission-05/`.
+Comparer une réponse sans session à une réponse authentifiée, puis repérer
+dans les données ACME un panier dont l'accès contredit la politique
+d'appartenance.
 
-```bash
-cd mission-05
-mkdir -p traces
-```
+## Travail demandé
 
-```bash
-BASE_DVWA='http://127.0.0.1:4280'
-curl --noproxy '*' -sS --max-time 10 -D - -o /dev/null "$BASE_DVWA/index.php" \
-  | grep -Ei '^(HTTP/|location:)'
-jq -r '.[] | select(.session != null and .session != .owner and .contenu == true)
-       | [.case, .session, .owner, .panier, .status, .contenu] | @tsv' \
-  preuves_fourni/acces-paniers.json | tee traces/05-acces.txt
-```
+1. Demande `index.php` à DVWA sans session. Relève le statut HTTP et l'en-tête
+   de redirection, s'il y en a un.
+2. Dans ton navigateur connecté à DVWA, ouvre la même page et relève le statut
+   de la requête document dans l'onglet *Réseau*.
+3. Examine `preuves_fourni/acces-paniers.json`. Selon la politique, chaque
+   panier est réservé à son propriétaire. Repère un cas où une session
+   authentifiée n'est pas celle du propriétaire alors que le contenu du panier
+   est indiqué comme accessible.
+4. Rapporte l'identifiant du cas, la session, le propriétaire, le statut et
+   l'indication d'accès au contenu. Justifie en une phrase pourquoi ce cas
+   enfreint la politique.
 
-## Résultat à rendre
+## Indices minimaux
 
-Quel identifiant de cas ACME ressort du filtre, au format A suivi d’un chiffre ?
+- Pour la première comparaison, examine séparément la réponse HTTP et l'en-tête
+  `Location`. Ne suis pas automatiquement la redirection.
+- Dans le JSON, les champs utiles sont `session`, `owner`, `status` et
+  `contenu`. Un résultat `401` ou `403` n'indique pas le même comportement
+  qu'un `200`.
 
-Ajoute tes preuves à la mission correspondante dans `validation.html`.
+## Rapport à remettre
 
-**Barème.** Flag 1 pt. Comparaison des deux réponses DVWA 1 pt. Ligne ACME avec statut et preuve 1 pt.
+### Comparaison DVWA
+
+| Contexte | Statut HTTP | En-tête `Location` |
+|---|---|---|
+| Sans session (`curl`) | | |
+| Navigateur connecté | | |
+
+### Cas ACME
+
+| Identifiant | Session | Propriétaire | Statut | Contenu accessible ? |
+|---|---|---|---|---|
+| | | | | |
+
+Ajoute tes preuves dans `validation.html`.
+
+**Question de validation :** quel identifiant de cas ACME ressort de ton
+analyse, au format A suivi d'un chiffre ?
+
+**Barème :** flag 1 pt ; comparaison des deux réponses DVWA 1 pt ; cas ACME
+avec statut et preuve 1 pt.

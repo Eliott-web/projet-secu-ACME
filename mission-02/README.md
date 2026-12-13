@@ -2,39 +2,60 @@
 
 Facile · 18 min · 3 pts · TP2
 
-[Mission précédente](../mission-01/README.md) · [Accueil du parcours](../README.md) · [Mission suivante](../mission-03/README.md)
+[Mission précédente](../mission-01/README.md) · [Accueil](../README.md) ·
+[Mission suivante](../mission-03/README.md)
 
-## Manipulation
+## Objectif
 
-1. Exécute le filtre sur l’inventaire fourni. Remets le tableau *IP, port/protocole, service, produit* des cinq ports TCP ouverts.
-2. Ajoute une ligne figurant comme *filtered*, avec son IP et son port. Conserve sa classification exacte.
+Lire un extrait Nmap et distinguer un port ouvert d'un port filtré.
 
-## Commandes
+## Travail demandé
 
-Depuis la racine du dépôt du cours, place-toi dans `mission-02/`.
+À partir de `preuves_fourni/inventaire.nmap` :
+
+1. Dresse le tableau des cinq ports TCP ouverts : IP, port/protocole, service,
+   produit ou version.
+2. Ajoute une ligne `filtered` avec l'IP, le port et l'état tels qu'ils
+   apparaissent dans le fichier.
+3. Indique sur quel port l'inventaire identifie nginx.
+
+## Aide
+
+Depuis la racine du dépôt, exécute :
 
 ```bash
 cd mission-02
 mkdir -p traces
+{
+  printf 'IP\tPort/protocole\tService\tProduit/version\n'
+  awk '/^Nmap scan report for / { hote=$NF }
+       $1 ~ /\/tcp$/ && $2 == "open" {
+         printf "%s\t%s\t%s\t", hote, $1, $3
+         for (i=4; i<=NF; i++) printf "%s%s", (i>4 ? " " : ""), $i
+         print ""
+       }' preuves_fourni/inventaire.nmap
+} | tee traces/02-ports.tsv
+grep -nE '^Nmap scan report for |^[0-9]+/tcp[[:space:]]+filtered' \
+  preuves_fourni/inventaire.nmap
 ```
 
-```bash
-awk '/^Nmap scan report for / { hote=$NF }
-     $1 ~ /\/tcp$/ && $2 == "open" {
-       printf "%s\t%s\t%s", hote, $1, $3
-       for (i=4; i<=NF; i++) printf " %s", $i
-       print ""
-     }' preuves_fourni/inventaire.nmap | tee traces/02-ports.txt
-grep -nE '^Nmap scan report for |filtered' preuves_fourni/inventaire.nmap
-```
+Dans le résultat de Nmap, chaque en-tête `Nmap scan report for` annonce
+l'hôte auquel se rapportent les lignes suivantes.
 
-## Résultat à rendre
+## Rapport à remettre
 
-Sur quel port TCP ouvert l’inventaire identifie-t-il nginx ? Saisis le numéro seul.
+| IP | Port/protocole | Service | Produit/version |
+|---|---|---|---|
+| | | | |
 
-Ajoute tes preuves à la mission correspondante dans `validation.html`.
+Ajoute la ligne filtrée avec son IP et son port, puis colle tes preuves dans
+`validation.html`.
 
-**Barème.** Flag 1 pt. Tableau TCP 1 pt. Ligne filtrée correctement rattachée 1 pt.
+**Question de validation :** sur quel port TCP ouvert l'inventaire identifie-t-il
+nginx ? Saisis le numéro seul.
+
+**Barème :** flag 1 pt ; tableau TCP 1 pt ; ligne filtrée correctement
+rattachée à son hôte 1 pt.
 
 ## Variante pratique
 

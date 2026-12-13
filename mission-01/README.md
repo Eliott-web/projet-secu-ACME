@@ -2,31 +2,45 @@
 
 Facile · 14 min · 2 pts · TP1
 
-[Accueil](../README.md) · [Accueil du parcours](../README.md) · [Mission suivante](../mission-02/README.md)
+[Accueil](../README.md) · [Mission suivante](../mission-02/README.md)
 
-## Manipulation
+## Objectif
 
-1. Ouvre `vitrine.html` et relève l’adresse de contact publique.
-2. Extrais le champ *Artist* du JPEG. Remets les deux résultats avec le nom du fichier et le champ associé.
+Extraire une information publique de la vitrine ACME et une information
+présente dans les métadonnées d'une image.
 
-## Commandes
+## Travail demandé
 
-Depuis la racine du dépôt du cours, place-toi dans `mission-01/`.
+1. Ouvre `preuves_fourni/vitrine.html` et relève l'adresse de contact publique.
+2. Relève le champ *Artist* de `preuves_fourni/facade-acme.jpg`.
+3. Pour chaque résultat, note le fichier source et le champ ou la zone qui
+   contient l'information.
+
+## Aide
+
+Depuis la racine du dépôt :
 
 ```bash
 cd mission-01
 mkdir -p traces
-```
-
-```bash
 grep -nEi 'contact|\.jpg' preuves_fourni/vitrine.html
 exiftool -Artist -s3 preuves_fourni/facade-acme.jpg | tee traces/01-auteur.txt
 ```
 
-## Résultat à rendre
+La commande `grep` localise le contact et le nom de l'image dans la page ;
+`exiftool` lit le champ demandé.
 
-Quel nom complet apparaît dans le champ Artist du JPEG ?
+## Rapport à remettre
 
-Ajoute tes preuves à la mission correspondante dans `validation.html`.
+| Fichier source | Champ / emplacement | Résultat |
+|---|---|---|
+| | | |
+| | | |
 
-**Barème.** Flag 1 pt. Adresse publique, auteur et sources 1 pt.
+Ajoute tes preuves dans la mission correspondante de `validation.html`.
+
+**Question de validation :** quel nom complet apparaît dans le champ *Artist*
+du JPEG ?
+
+**Barème :** flag 1 pt ; adresse publique, auteur et sources correctement
+indiqués 1 pt.
