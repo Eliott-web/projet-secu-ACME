@@ -56,7 +56,7 @@ les consignes.
 
 ```bash
 curl --noproxy '*' -i -sS --max-time 10 \
-  http://127.0.0.1:8088/index.php \
+  http://127.0.0.1: 4280/index.php \
   | tee traces/05-dvwa-sans-session.txt
 cat preuves_fourni/acces-paniers.json | tee traces/05-acces.txt
 ```
