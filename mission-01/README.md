@@ -16,7 +16,7 @@ présente dans les métadonnées d'une image.
 3. Pour chaque résultat, note le fichier source et le champ ou la zone qui
    contient l'information.
 
-## Aide
+## Prérequis — préparer les traces
 
 Depuis la racine du dépôt :
 
@@ -24,12 +24,23 @@ Depuis la racine du dépôt :
 cd mission-01
 mkdir -p traces
 touch traces/01-contact.txt traces/01-auteur.txt traces/01-rapport.md
-grep -nEi 'contact|\.jpg' preuves_fourni/vitrine.html | tee traces/01-contact.txt
-exiftool -Artist -s3 preuves_fourni/facade-acme.jpg | tee traces/01-auteur.txt
 ```
 
-La commande `grep` localise le contact et le nom de l'image dans la page ;
-`exiftool` lit le champ demandé.
+## Commandes modèles
+
+Complète les éléments en majuscules avant d'exécuter les commandes. Choisis
+toi-même les termes de recherche et le champ de métadonnées correspondant à
+la consigne.
+
+```bash
+grep -nEi "MOTIF_DE_RECHERCHE_A_COMPLETER" \
+  preuves_fourni/vitrine.html | tee traces/01-contact.txt
+exiftool -CHAMP_A_COMPLETER -s3 \
+  preuves_fourni/facade-acme.jpg | tee traces/01-auteur.txt
+```
+
+Le rapport doit contenir les résultats et indiquer précisément leur source ;
+les commandes ne remplissent pas le rapport à ta place.
 
 ## Rapport à remettre
 

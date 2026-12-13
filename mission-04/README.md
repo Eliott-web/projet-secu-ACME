@@ -20,6 +20,10 @@ mkdir -p traces
 touch traces/04-observations.md
 ```
 
+La collecte se fait dans le navigateur ; aucun script ne soumet les valeurs
+à ta place. Dans l'onglet *Réseau*, sélectionne la requête de formulaire et
+relève sa méthode, son chemin, son statut et l'emplacement du champ `id`.
+
 ## Objectif
 
 Comparer les requêtes et les résultats de la page *SQL Injection* selon le
@@ -43,6 +47,14 @@ Compare l'endroit où se trouve `id` dans la requête (URL ou corps) et le
 traitement appliqué aux deux valeurs du niveau *Impossible*. Le fichier source
 à examiner est
 `vulnerabilities/sqli/source/impossible.php`.
+
+Pour retrouver les lignes pertinentes dans la copie locale de DVWA, complète
+le motif de recherche :
+
+```bash
+grep -nE "MOTIF_VALIDATION_ET_REQUETE_A_COMPLETER" \
+  "$HOME/DVWA/vulnerabilities/sqli/source/impossible.php"
+```
 
 ## Rapport à remettre
 

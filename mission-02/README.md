@@ -19,7 +19,7 @@ Lire un extrait Nmap et distinguer un port ouvert d'un port filtré.
    apparaissent dans le fichier.
 3. Indique sur quel port l'inventaire identifie nginx.
 
-## Aide
+## Prérequis — préparer les traces
 
 Depuis la racine du dépôt, exécute :
 
@@ -27,21 +27,30 @@ Depuis la racine du dépôt, exécute :
 cd mission-02
 mkdir -p traces
 touch traces/02-ports.tsv traces/02-filtered.txt traces/02-rapport.md
-{
-  printf 'IP\tPort/protocole\tService\tProduit/version\n'
-  awk '/^Nmap scan report for / { hote=$NF }
-       $1 ~ /\/tcp$/ && $2 == "open" {
-         printf "%s\t%s\t%s\t", hote, $1, $3
-         for (i=4; i<=NF; i++) printf "%s%s", (i>4 ? " " : ""), $i
-         print ""
-       }' preuves_fourni/inventaire.nmap
-} | tee traces/02-ports.tsv
-grep -nE '^Nmap scan report for |^[0-9]+/tcp[[:space:]]+filtered' \
-  preuves_fourni/inventaire.nmap | tee traces/02-filtered.txt
 ```
 
-Dans le résultat de Nmap, chaque en-tête `Nmap scan report for` annonce
-l'hôte auquel se rapportent les lignes suivantes.
+## Commandes modèles
+
+Remplace les motifs en majuscules par les expressions qui reconnaissent les
+en-têtes d'hôte et les lignes demandées. Chaque en-tête Nmap indique l'hôte
+des lignes qui suivent. Les résultats restent à analyser et à reporter dans
+le tableau.
+
+```bash
+awk '
+BEGIN { print "IP\tPort/protocole\tService\tProduit/version" }
+/MOTIF_ENTETE_HOTE_A_COMPLETER/ { hote=$NF }
+/MOTIF_PORT_TCP_A_COMPLETER/ {
+  printf "%s\t%s\t%s\t", hote, $1, $3
+  for (i=4; i<=NF; i++) printf "%s%s", (i>4 ? " " : ""), $i
+  print ""
+}' preuves_fourni/inventaire.nmap | tee traces/02-ports.tsv
+awk '
+/MOTIF_ENTETE_HOTE_A_COMPLETER/ { hote=$NF }
+/MOTIF_ETAT_A_COMPLETER/ {
+  printf "%s\t%s\t%s\n", hote, $1, $2
+}' preuves_fourni/inventaire.nmap | tee traces/02-filtered.txt
+```
 
 ## Rapport à remettre
 

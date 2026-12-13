@@ -4,13 +4,19 @@
 
 Après la [variante 03](../mission-03/variante.md), garde le même serveur en cours. Place-toi dans `lab-local/` pour lancer les commandes.
 
-Retrouve les dernières entrées du serveur correspondant aux trois chemins.
+## Prérequis — préparer les traces
 
 ```bash
 mkdir -p traces
 touch traces/03-journal.txt
-grep -E '"GET (/|/etat\.txt|/rapport-inexistant\.txt) HTTP/[0-9.]+" [0-9]{3} ' \
-  traces/serveur.log | tail -n 3 | tee traces/03-journal.txt
+```
+
+Retrouve les entrées du serveur correspondant aux chemins testés. Complète le
+motif de recherche et vérifie que tu conserves une entrée pour chaque requête.
+
+```bash
+grep -E "MOTIF_CHEMINS_ET_STATUTS_A_COMPLETER" \
+  traces/serveur.log | tee traces/03-journal.txt
 ```
 
 Recoupe le chemin et le statut du journal avec les trames de la capture.

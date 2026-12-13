@@ -23,6 +23,19 @@ mkdir -p traces
 touch traces/06-chronologie.tsv traces/06-rapport.md
 ```
 
+## Commande modèle
+
+Cette mission difficile ne donne pas les filtres ni les critères de tri.
+Construis une commande qui sélectionne la trace demandée, conserve les
+colonnes utiles et classe les événements par heure. Vérifie ensuite chaque
+ligne retenue dans le fichier original.
+
+```bash
+grep -F "IDENTIFIANT_DE_TRACE_A_COMPLETER" \
+  preuves_fourni/incident.tsv | sort -kCOLONNE_HEURE_A_COMPLETER \
+  | tee traces/06-chronologie.tsv
+```
+
 ## Travail demandé
 
 1. Isole les événements de la trace `web-42` et classe-les par heure.
@@ -37,10 +50,9 @@ touch traces/06-chronologie.tsv traces/06-rapport.md
    réseau interne. Si non, précise quel type de preuve manque et nomme une
    mesure de segmentation qui limiterait un tel pivot.
 
-Tu peux utiliser un éditeur de texte, un tableur ou des outils en ligne de
-commande. Copie les lignes retenues dans `traces/06-chronologie.tsv` et
-rédige tes conclusions dans `traces/06-rapport.md`. Aucune commande complète
-n'est fournie pour cette mission.
+Tu peux aussi utiliser un éditeur de texte ou un tableur. Copie les lignes
+retenues dans `traces/06-chronologie.tsv` et rédige tes conclusions dans
+`traces/06-rapport.md`.
 
 ## Rapport à remettre
 

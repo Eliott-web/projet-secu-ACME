@@ -47,18 +47,22 @@ d'appartenance.
   `contenu`. Un résultat `401` ou `403` n'indique pas le même comportement
   qu'un `200`.
 
-## Commandes de collecte
+## Commandes modèles
 
-La première commande enregistre les en-têtes HTTP sans suivre la redirection.
-La seconde met toutes les entrées JSON en colonnes ; à toi d'identifier le cas
-qui enfreint la politique.
+Complète l'URL locale à tester. Pour le JSON, choisis les champs à afficher
+afin de pouvoir comparer les sessions, propriétaires, statuts et indications
+d'accès. Examine les lignes obtenues et justifie toi-même le cas retenu.
 
 ```bash
 curl --noproxy '*' -sS --max-time 10 -D - -o /dev/null \
-  http://127.0.0.1:8088/index.php | tee traces/05-dvwa-sans-session.txt
-jq -r '.[] | [.case, (.session // "aucune"), .owner, .panier, .status, .contenu] | @tsv' \
+  "URL_LOCALE_A_COMPLETER" | tee traces/05-dvwa-sans-session.txt
+jq -r '.[] | [CHAMPS_A_COMPLETER] | @tsv' \
   preuves_fourni/acces-paniers.json | tee traces/05-acces.tsv
 ```
+
+N'ajoute aucun cookie à la requête `curl` : elle sert à observer l'accès sans
+session. La comparaison avec une session authentifiée se fait dans le
+navigateur.
 
 ## Rapport à remettre
 

@@ -26,33 +26,33 @@ Ouvre `preuves_fourni/acme-lan.pcap` dans Wireshark ou utilise `tshark`.
 
 ## Indices
 
-Les filtres d'affichage Wireshark utiles sont :
+Dans Wireshark, examine les champs qui permettent de distinguer les réponses
+DNS, les réponses ARP et les requêtes des réponses. Les noms de champs utiles
+incluent `frame.number`, `dns.qry.name`, `dns.a`, `dns.flags.response`,
+`arp.src.proto_ipv4` et `arp.src.hw_mac`.
 
-```text
-dns.flags.response == 1
-arp.opcode == 2
-dns.qry.name == "portail.acme.test"
-```
-
-Dans les détails des paquets, cherche notamment `frame.number`, `dns.qry.name`,
-`dns.a`, `arp.src.proto_ipv4` et `arp.src.hw_mac`. Pour distinguer la requête
-DNS de sa réponse, compare le champ `dns.flags.response`.
-
-Pour conserver les extractions dans `traces/`, crée d'abord les fichiers puis
-exécute les commandes `tshark` :
+## Prérequis — préparer les traces
 
 ```bash
 cd mission-03
 mkdir -p traces
 touch traces/03-dns.txt traces/03-arp.txt traces/03-portail.txt traces/03-rapport.md
-tshark -r preuves_fourni/acme-lan.pcap -Y 'dns.flags.response == 1' \
-  -T fields -e frame.number -e dns.qry.name -e dns.a | tee traces/03-dns.txt
-tshark -r preuves_fourni/acme-lan.pcap -Y 'arp.opcode == 2' \
-  -T fields -e frame.number -e arp.src.proto_ipv4 -e arp.src.hw_mac \
+```
+
+## Commandes modèles
+
+Complète les filtres et les champs à extraire à partir des indications
+précédentes. Vérifie les résultats dans Wireshark avant de les reporter.
+
+```bash
+tshark -r preuves_fourni/acme-lan.pcap -Y "FILTRE_REPONSES_DNS_A_COMPLETER" \
+  -T fields -e frame.number -e CHAMP_NOM_DNS -e CHAMP_IPV4_DNS \
+  | tee traces/03-dns.txt
+tshark -r preuves_fourni/acme-lan.pcap -Y "FILTRE_REPONSES_ARP_A_COMPLETER" \
+  -T fields -e frame.number -e CHAMP_IPV4_ARP -e CHAMP_MAC_ARP \
   | tee traces/03-arp.txt
-tshark -r preuves_fourni/acme-lan.pcap \
-  -Y 'dns.qry.name == "portail.acme.test"' \
-  -T fields -e frame.number -e dns.flags.response -e dns.id \
+tshark -r preuves_fourni/acme-lan.pcap -Y "FILTRE_REQUETE_ET_REPONSE_A_COMPLETER" \
+  -T fields -e frame.number -e CHAMP_INDICATEUR_REPONSE -e dns.id \
   | tee traces/03-portail.txt
 ```
 
