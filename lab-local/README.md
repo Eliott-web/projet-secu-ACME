@@ -1,5 +1,8 @@
 # Serveur du labo local
 
+Ce serveur est facultatif et n'est pas nécessaire pour les six missions du
+sujet principal. Il sert uniquement à lancer un petit site de démonstration
+sur la VM.
 
 Depuis la racine du dépôt, lance le serveur dans un premier terminal et laisse-le tourner.
 
@@ -13,11 +16,4 @@ Ouvre [la page ACME](http://127.0.0.1:8088/) depuis la VM. Le serveur
 DVWA utilise aussi le port 8088 dans ce projet : arrête-le avant de démarrer
 ce serveur, et arrête ce serveur avant de redémarrer DVWA.
 
-Dans les autres terminaux, place-toi aussi dans `lab-local`.
-Outils utilisés · Python 3, `curl`, `ss`, `tshark` ou Wireshark.
-
-1. [Inventaire local](../mission-02/variante.md)
-2. [Capture locale](../mission-03/variante.md)
-3. [Corrélation des traces](../mission-06/variante.md)
-
-[Modèle de rapport pour les variantes](rapport.md)
+Pour arrêter le serveur, utilise **Ctrl+C** dans le terminal où il tourne.

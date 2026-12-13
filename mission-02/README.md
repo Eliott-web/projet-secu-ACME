@@ -26,30 +26,24 @@ Depuis la racine du dépôt, exécute :
 ```bash
 cd mission-02
 mkdir -p traces
-touch traces/02-ports.tsv traces/02-filtered.txt traces/02-rapport.md
+touch traces/02-ports.txt traces/02-filtered.txt traces/02-rapport.md
 ```
 
-## Commandes modèles
+## Commandes
 
-Remplace les motifs en majuscules par les expressions qui reconnaissent les
-en-têtes d'hôte et les lignes demandées. Chaque en-tête Nmap indique l'hôte
-des lignes qui suivent. Les résultats restent à analyser et à reporter dans
-le tableau.
+Cette commande affiche les en-têtes d'hôte et toutes les lignes de ports.
+Repère les cinq ports `open` et note l'adresse de l'hôte indiquée juste avant
+chaque groupe. La seconde commande affiche les lignes `filtered` avec quelques
+lignes de contexte pour retrouver leur hôte.
+
+Dans `grep`, `-n` ajoute les numéros de ligne, `-E` autorise le `|` (ou) dans
+le motif et `-B 4` garde quatre lignes précédant chaque correspondance.
 
 ```bash
-awk '
-BEGIN { print "IP\tPort/protocole\tService\tProduit/version" }
-/MOTIF_ENTETE_HOTE_A_COMPLETER/ { hote=$NF }
-/MOTIF_PORT_TCP_A_COMPLETER/ {
-  printf "%s\t%s\t%s\t", hote, $1, $3
-  for (i=4; i<=NF; i++) printf "%s%s", (i>4 ? " " : ""), $i
-  print ""
-}' preuves_fourni/inventaire.nmap | tee traces/02-ports.tsv
-awk '
-/MOTIF_ENTETE_HOTE_A_COMPLETER/ { hote=$NF }
-/MOTIF_ETAT_A_COMPLETER/ {
-  printf "%s\t%s\t%s\n", hote, $1, $2
-}' preuves_fourni/inventaire.nmap | tee traces/02-filtered.txt
+grep -nE 'Nmap scan report for|/tcp' preuves_fourni/inventaire.nmap \
+  | tee traces/02-ports.txt
+grep -n -B 4 'filtered' preuves_fourni/inventaire.nmap \
+  | tee traces/02-filtered.txt
 ```
 
 ## Rapport à remettre
@@ -68,7 +62,3 @@ nginx ? Saisis le numéro seul.
 
 **Barème :** flag 1 pt ; tableau TCP 1 pt ; ligne filtrée correctement
 rattachée à son hôte 1 pt.
-
-## Variante pratique
-
-[Générer tes propres traces](variante.md)

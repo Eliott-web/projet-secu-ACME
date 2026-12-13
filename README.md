@@ -15,7 +15,7 @@ accès à Internet.
 Vérifie les commandes utilisées par le sujet :
 
 ```bash
-for cmd in git exiftool tshark jq curl python3 ss; do
+for cmd in git exiftool tshark curl python3 ss; do
   if command -v "$cmd" >/dev/null 2>&1; then
     printf 'OK       %s\n' "$cmd"
   else
@@ -29,11 +29,11 @@ dans Kali :
 
 ```bash
 sudo apt update
-sudo apt install -y git libimage-exiftool-perl tshark jq curl python3 iproute2
+sudo apt install -y git libimage-exiftool-perl tshark curl python3 iproute2
 ```
 
-`ss` est fourni par `iproute2`. `grep`, `awk` et Bash sont normalement déjà
-présents dans Kali.
+`ss` est fourni par `iproute2`. `grep` et Bash sont normalement déjà présents
+dans Kali.
 
 ### Vérifier Docker et Docker Compose
 
@@ -124,11 +124,12 @@ Ouvre `validation.html` **dans ton navigateur depuis le dépôt cloné** pour
 le chrono, la vérification des six réponses et l’export Markdown du rapport.
 Les questions courtes se trouvent aussi dans les README. Cette page sert à
 l’entraînement autonome : son code contient les réponses et les flags. Ne la
-distribue pas dans le dossier élève d’un examen noté ; utilise les rapports
-remis pour la correction. Pour l'épreuve, complète les rapports indiqués dans
-chaque mission et remets le dossier `traces/`. L'export d'entraînement produit
-`rapport_examen_securite.md` ; il n'y a pas de fichier `validation.md` fourni
-dans le dépôt.
+distribue pas dans le dossier élève d’un examen noté. Le
+[`correction-enseignant.md`](correction-enseignant.md) contient aussi le
+corrigé complet et doit rester réservé aux enseignants. Pour l'épreuve,
+complète les rapports indiqués dans chaque mission et remets le dossier
+`traces/`. L'export d'entraînement produit `rapport_examen_securite.md` ; il
+n'y a pas de fichier `validation.md` fourni dans le dépôt.
 
 ## Missions
 
@@ -140,16 +141,6 @@ dans le dépôt.
 | [04 · Requêtes HTTP dans DVWA](mission-04/README.md) | Intermédiaire · 24 min · 4 pts · TP4 |
 | [05 · Contrôle d’accès](mission-05/README.md) | Difficile · 20 min · 3 pts · TP5 |
 | [06 · Chronologie d’incident](mission-06/README.md) | Difficile · 20 min · 4 pts · TP6 |
-
-## Variantes locales
-
-Les variantes des missions [02](mission-02/variante.md),
-[03](mission-03/variante.md) et [06](mission-06/variante.md) utilisent
-un [serveur de test local](lab-local/README.md) et s’enchaînent dans cet ordre.
-Elles servent à générer ta propre capture et ton journal HTTP.
-Prévois 40 minutes supplémentaires si tu les fais en plus du sujet principal.
-Le serveur optionnel `lab-local` utilise lui aussi le port 8088 : arrête DVWA
-avant de lancer ce serveur, et arrête-le avant de redémarrer DVWA.
 
 Les fichiers produits dans les dossiers `traces/` sont ignorés par Git.
 # projet-secu-ACME

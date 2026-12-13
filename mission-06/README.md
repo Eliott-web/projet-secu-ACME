@@ -20,20 +20,21 @@ Depuis la racine du dépôt, prépare les fichiers de ton rapport :
 ```bash
 cd mission-06
 mkdir -p traces
-touch traces/06-chronologie.tsv traces/06-rapport.md
+touch traces/06-chronologie.tsv traces/06-allow.txt traces/06-rapport.md
 ```
 
-## Commande modèle
+## Commandes
 
-Cette mission difficile ne donne pas les filtres ni les critères de tri.
-Construis une commande qui sélectionne la trace demandée, conserve les
-colonnes utiles et classe les événements par heure. Vérifie ensuite chaque
-ligne retenue dans le fichier original.
+La première commande sélectionne les lignes de la trace demandée et les trie
+par heure : l'heure est la première colonne et son format permet le tri
+alphabétique. La deuxième commande conserve la ligne `ALLOW` pour que tu
+puisses vérifier à quelle trace elle appartient. `grep -F` recherche le texte
+tel quel ; `sort` classe les lignes d'après leur début, ici l'heure.
 
 ```bash
-grep -F "IDENTIFIANT_DE_TRACE_A_COMPLETER" \
-  preuves_fourni/incident.tsv | sort -kCOLONNE_HEURE_A_COMPLETER \
+grep -F 'web-42' preuves_fourni/incident.tsv | sort \
   | tee traces/06-chronologie.tsv
+grep -F 'ALLOW' preuves_fourni/incident.tsv | tee traces/06-allow.txt
 ```
 
 ## Travail demandé
@@ -80,7 +81,3 @@ la trace `web-42` ?
 **Barème :** flag 1 pt ; chronologie complète 1 pt ; vérification de
 l'identifiant réel de la ligne `ALLOW` 1 pt ; décision, limites des preuves et
 défense adaptées 1 pt.
-
-## Variante pratique
-
-[Générer tes propres traces](variante.md)

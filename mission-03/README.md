@@ -31,6 +31,18 @@ DNS, les réponses ARP et les requêtes des réponses. Les noms de champs utiles
 incluent `frame.number`, `dns.qry.name`, `dns.a`, `dns.flags.response`,
 `arp.src.proto_ipv4` et `arp.src.hw_mac`.
 
+### Avec Wireshark (interface graphique)
+
+1. Ouvre `preuves_fourni/acme-lan.pcap` dans Wireshark.
+2. Dans la barre de filtre, saisis `dns.flags.response == 1`, puis appuie sur
+   Entrée. Sélectionne chaque résultat et lis le nom demandé et l'adresse IPv4
+   dans les détails DNS.
+3. Remplace le filtre par `arp.opcode == 2`. Sélectionne la réponse ARP et lis
+   les adresses source dans les détails ARP.
+4. Filtre enfin avec `dns.qry.name == "portail.acme.test"`. Compare les deux
+   lignes avec le champ `dns.flags.response` : `0` indique une requête et `1`
+   une réponse.
+
 ## Prérequis — préparer les traces
 
 ```bash
@@ -39,20 +51,26 @@ mkdir -p traces
 touch traces/03-dns.txt traces/03-arp.txt traces/03-portail.txt traces/03-rapport.md
 ```
 
-## Commandes modèles
+## Commandes
 
-Complète les filtres et les champs à extraire à partir des indications
-précédentes. Vérifie les résultats dans Wireshark avant de les reporter.
+Ces commandes utilisent les champs d'affichage de Wireshark. `-r` ouvre la
+capture fournie, `-Y` applique un filtre et `-T fields` affiche les colonnes
+demandées. Chaque option `-e` choisit une colonne et `-E header=y` ajoute les
+noms des colonnes. Les résultats restent à interpréter et à reporter dans les
+tableaux. Si `tshark` n'a pas été utilisé en cours, suis plutôt les étapes
+graphiques ci-dessus.
 
 ```bash
-tshark -r preuves_fourni/acme-lan.pcap -Y "FILTRE_REPONSES_DNS_A_COMPLETER" \
-  -T fields -e frame.number -e CHAMP_NOM_DNS -e CHAMP_IPV4_DNS \
+tshark -r preuves_fourni/acme-lan.pcap -Y 'dns.flags.response == 1' \
+  -T fields -E header=y -e frame.number -e dns.qry.name -e dns.a \
   | tee traces/03-dns.txt
-tshark -r preuves_fourni/acme-lan.pcap -Y "FILTRE_REPONSES_ARP_A_COMPLETER" \
-  -T fields -e frame.number -e CHAMP_IPV4_ARP -e CHAMP_MAC_ARP \
+tshark -r preuves_fourni/acme-lan.pcap -Y 'arp.opcode == 2' \
+  -T fields -E header=y -e frame.number -e arp.src.proto_ipv4 -e arp.src.hw_mac \
   | tee traces/03-arp.txt
-tshark -r preuves_fourni/acme-lan.pcap -Y "FILTRE_REQUETE_ET_REPONSE_A_COMPLETER" \
-  -T fields -e frame.number -e CHAMP_INDICATEUR_REPONSE -e dns.id \
+tshark -r preuves_fourni/acme-lan.pcap \
+  -Y 'dns.qry.name == "portail.acme.test"' \
+  -T fields -E header=y -e frame.number -e dns.flags.response -e dns.id \
+  -e dns.qry.name -e dns.a \
   | tee traces/03-portail.txt
 ```
 
@@ -86,7 +104,3 @@ pour `portail.acme.test` ?
 
 **Barème :** flag 1 pt ; deux réponses DNS 1 pt ; réponse ARP et limites de
 la preuve 1 pt ; paire requête/réponse et défense 1 pt.
-
-## Variante pratique
-
-[Générer tes propres traces](variante.md)

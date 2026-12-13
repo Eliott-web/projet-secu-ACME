@@ -26,21 +26,21 @@ mkdir -p traces
 touch traces/01-contact.txt traces/01-auteur.txt traces/01-rapport.md
 ```
 
-## Commandes modèles
+## Commandes
 
-Complète les éléments en majuscules avant d'exécuter les commandes. Choisis
-toi-même les termes de recherche et le champ de métadonnées correspondant à
-la consigne.
+Depuis `mission-01`, lance les commandes ci-dessous. `grep` affiche les lignes
+de la page contenant les termes indiqués ; `exiftool` affiche la valeur du
+champ demandé. Recopie les résultats et précise leur source dans le rapport.
 
 ```bash
-grep -nEi "MOTIF_DE_RECHERCHE_A_COMPLETER" \
+grep -nEi 'contact|\.jpg' \
   preuves_fourni/vitrine.html | tee traces/01-contact.txt
-exiftool -CHAMP_A_COMPLETER -s3 \
+exiftool -Artist -s3 \
   preuves_fourni/facade-acme.jpg | tee traces/01-auteur.txt
 ```
 
-Le rapport doit contenir les résultats et indiquer précisément leur source ;
-les commandes ne remplissent pas le rapport à ta place.
+Les commandes conservent les observations brutes ; complète toi-même le
+tableau du rapport et indique où se trouve chaque information.
 
 ## Rapport à remettre
 

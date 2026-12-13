@@ -17,7 +17,7 @@ observations et preuves :
 ```bash
 cd mission-04
 mkdir -p traces
-touch traces/04-observations.md
+touch traces/04-observations.md traces/04-code.txt
 ```
 
 La collecte se fait dans le navigateur ; aucun script ne soumet les valeurs
@@ -48,13 +48,22 @@ traitement appliqué aux deux valeurs du niveau *Impossible*. Le fichier source
 à examiner est
 `vulnerabilities/sqli/source/impossible.php`.
 
-Pour retrouver les lignes pertinentes dans la copie locale de DVWA, complète
-le motif de recherche :
+Dans le navigateur, ouvre les outils de développement (`F12`), sélectionne
+*Réseau*, soumets le formulaire, puis sélectionne la requête SQL Injection.
+Les détails de la requête affichent sa méthode, son chemin, ses paramètres et
+son statut. Répète après avoir changé le niveau de sécurité.
+
+Pour repérer les lignes qui contrôlent l'entrée et préparent la requête dans
+la copie locale de DVWA, utilise :
 
 ```bash
-grep -nE "MOTIF_VALIDATION_ET_REQUETE_A_COMPLETER" \
-  "$HOME/DVWA/vulnerabilities/sqli/source/impossible.php"
+grep -n -C 2 -E 'id|is_numeric|prepare|bindParam|execute' \
+  "$HOME/DVWA/vulnerabilities/sqli/source/impossible.php" \
+  | tee traces/04-code.txt
 ```
+
+`-n` affiche les numéros de ligne et `-C 2` ajoute deux lignes de contexte de
+chaque côté. Relis le code dans son contexte avant d'expliquer ce qu'il fait.
 
 ## Rapport à remettre
 

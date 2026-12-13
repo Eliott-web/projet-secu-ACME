@@ -16,7 +16,7 @@ Depuis la racine du dépôt, crée les fichiers de traces :
 ```bash
 cd mission-05
 mkdir -p traces
-touch traces/05-dvwa-sans-session.txt traces/05-acces.tsv traces/05-rapport.md
+touch traces/05-dvwa-sans-session.txt traces/05-acces.txt traces/05-rapport.md
 ```
 
 ## Objectif
@@ -47,22 +47,24 @@ d'appartenance.
   `contenu`. Un résultat `401` ou `403` n'indique pas le même comportement
   qu'un `200`.
 
-## Commandes modèles
+## Commandes
 
-Complète l'URL locale à tester. Pour le JSON, choisis les champs à afficher
-afin de pouvoir comparer les sessions, propriétaires, statuts et indications
-d'accès. Examine les lignes obtenues et justifie toi-même le cas retenu.
+La première commande affiche les en-têtes HTTP et la réponse de DVWA sans
+suivre une redirection ni envoyer de cookie. La seconde conserve le petit
+fichier JSON tel quel ; lis les entrées et compare les champs indiqués dans
+les consignes.
 
 ```bash
-curl --noproxy '*' -sS --max-time 10 -D - -o /dev/null \
-  "URL_LOCALE_A_COMPLETER" | tee traces/05-dvwa-sans-session.txt
-jq -r '.[] | [CHAMPS_A_COMPLETER] | @tsv' \
-  preuves_fourni/acces-paniers.json | tee traces/05-acces.tsv
+curl --noproxy '*' -i -sS --max-time 10 \
+  http://127.0.0.1:8088/index.php \
+  | tee traces/05-dvwa-sans-session.txt
+cat preuves_fourni/acces-paniers.json | tee traces/05-acces.txt
 ```
 
 N'ajoute aucun cookie à la requête `curl` : elle sert à observer l'accès sans
-session. La comparaison avec une session authentifiée se fait dans le
-navigateur.
+session. `-i` inclut les en-têtes HTTP et, sans l'option `-L`, `curl` ne suit
+pas la redirection. La comparaison avec une session authentifiée se fait dans
+le navigateur.
 
 ## Rapport à remettre
 
