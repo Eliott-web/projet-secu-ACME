@@ -1,0 +1,7 @@
+heure	source	trace	action	ressource
+10:09:40	pare-feu	web-42	DENY	service-interne:443
+10:05:11	http	web-42	200	panier-28
+10:06:21	http	web-17	200	panier-17
+10:09:46	pare-feu	web-99	ALLOW	service-interne:443
+10:05:10	application	web-42	SESSION_OK	Alice
+10:05:11	application	web-42	PANIER_LU	proprietaire=Noe

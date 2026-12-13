@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACME · Validation des missions · 2 h</title>
+<style>
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #17263b; background: #edf2f8; line-height: 1.55; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+header { background: #142641; color: white; padding: 2rem 1rem; }
+.wrap, main { max-width: 860px; margin: auto; }
+main { padding: 1rem; }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 .65rem; }
+h1 { font-size: clamp(2rem, 6vw, 3.2rem); }
+header p { margin: 0; color: #dce8f7; }
+p, ul, ol, table { margin: .6rem 0 1rem; }
+a { color: #124e9b; }
+section, .toolbar { background: white; border: 1px solid #d5deeb; border-radius: 12px; margin-bottom: 1rem; padding: 1.2rem; }
+.toolbar { position: sticky; z-index: 1; top: 0; box-shadow: 0 2px 12px #17263b15; display: flex; gap: .55rem 1rem; align-items: center; flex-wrap: wrap; }
+.toolbar strong { font-variant-numeric: tabular-nums; }
+.meta { color: #3a566f; font-weight: 650; }
+button { font: inherit; font-weight: 650; background: #174e97; color: white; border: 0; border-radius: 7px; padding: .5rem .85rem; cursor: pointer; }
+button:disabled { opacity: .65; cursor: default; }
+button.secondary { color: #174e97; background: #e8f0fb; }
+label { display: block; font-weight: 650; margin: .65rem 0 .25rem; }
+textarea, input { font: inherit; border: 1px solid #7487a1; border-radius: 6px; padding: .5rem; }
+textarea { width: 100%; min-height: 5rem; resize: vertical; }
+input { max-width: 100%; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+output { display: block; color: #145335; font-weight: 650; min-height: 1.5rem; margin-top: .25rem; }
+output[data-invalid="true"] { color: #9c2a22; }
+table { width: 100%; border-collapse: collapse; }
+td, th { text-align: left; vertical-align: top; border-bottom: 1px solid #d8e1ed; padding: .35rem; }
+code { background: #edf2f8; border-radius: 3px; padding: 0 .2rem; overflow-wrap: anywhere; }
+details { margin: .75rem 0; }
+summary { cursor: pointer; color: #124e9b; }
+pre { padding: .8rem; border-radius: 6px; background: #edf2f8; overflow-x: auto; }
+pre code { padding: 0; overflow-wrap: normal; }
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>ACME · Validation des missions</h1><p>Dossier ACME-BE · 2 heures · 6 missions · 20 points</p></div></header>
+<main>
+<div class="toolbar">
+<strong id="remaining" aria-label="Temps restant">02:00:00</strong>
+<button id="start" type="button">Démarrer le chrono</button>
+<span id="progress" role="status">0 / 6 flags</span>
+<button id="export" class="secondary" type="button">Exporter le rapport (.md)</button>
+</div>
+<section aria-labelledby="prep"><h2 id="prep">Tableau de validation</h2>
+<p>Lis les énoncés dans les six dossiers du dépôt. Démarre le chrono quand ton environnement est prêt. Pour chaque mission, saisis la réponse courte et colle les preuves utiles. Télécharge le rapport Markdown en fin de séance.</p>
+</section><section class="mission" data-id="1">
+<h2>01. OSINT et métadonnées</h2><p class="meta">Facile · 14 min · 2 pts · TP1</p>
+<p class="question">Quel nom complet apparaît dans le champ Artist du JPEG ?</p>
+</section>
+<section class="mission" data-id="2">
+<h2>02. Inventaire de services</h2><p class="meta">Facile · 18 min · 3 pts · TP2</p>
+<p class="question">Sur quel port TCP ouvert l’inventaire identifie-t-il nginx ? Saisis le numéro seul.</p>
+</section>
+<section class="mission" data-id="3">
+<h2>03. Analyse ARP et DNS</h2><p class="meta">Intermédiaire · 24 min · 4 pts · TP3</p>
+<p class="question">Quelle adresse IPv4 la capture renvoie-t-elle pour portail.acme.test ?</p>
+</section>
+<section class="mission" data-id="4">
+<h2>04. Requêtes HTTP dans DVWA</h2><p class="meta">Intermédiaire · 24 min · 4 pts · TP4</p>
+<p class="question">Quelle méthode HTTP vois-tu à la soumission au niveau Medium ?</p>
+</section>
+<section class="mission" data-id="5">
+<h2>05. Contrôle d’accès</h2><p class="meta">Difficile · 20 min · 3 pts · TP5</p>
+<p class="question">Quel identifiant de cas ACME ressort du filtre, au format A suivi d’un chiffre ?</p>
+</section>
+<section class="mission" data-id="6">
+<h2>06. Chronologie d’incident</h2><p class="meta">Difficile · 20 min · 4 pts · TP6</p>
+<p class="question">Quelle décision du pare-feu figure sur la ligne de la trace web-42 ?</p>
+</section>
+<noscript><p>Active JavaScript pour le chrono, la validation des flags et l’export Markdown.</p></noscript>
+</main>
+<script>
+const missions = [...document.querySelectorAll('.mission')];
+const answers = {
+  1: { accepted: ['nora vermeer'], flag: 'ACME{source_exif}' },
+  2: { accepted: ['8443'], flag: 'ACME{inventaire_tcp}' },
+  3: { accepted: ['192.0.2.10'], flag: 'ACME{reponse_dns}' },
+  4: { accepted: ['post'], flag: 'ACME{soumission_http}' },
+  5: { accepted: ['a2'], flag: 'ACME{panier_expose}' },
+  6: { accepted: ['deny'], flag: 'ACME{trace_correlee}' }
+};
+const storageKey = 'acme-cyber-lab-validation-v1';
+const duration = 120 * 60 * 1000;
+const start = document.querySelector('#start');
+const remaining = document.querySelector('#remaining');
+const progress = document.querySelector('#progress');
+let state = { startedAt: null, notes: {}, solved: {} };
+try {
+  const saved = localStorage.getItem(storageKey);
+  if (saved) state = JSON.parse(saved);
+} catch {}
+
+function persist() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(state));
+  } catch {}
+}
+
+function updateProgress() {
+  const count = missions.filter(mission => state.solved[mission.dataset.id]).length;
+  progress.textContent = count + ' / ' + missions.length + ' flags';
+}
+
+function updateTime() {
+  if (!state.startedAt) return;
+  const seconds = Math.max(0, Math.ceil((state.startedAt + duration - Date.now()) / 1000));
+  const parts = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60];
+  remaining.textContent = parts.map(part => String(part).padStart(2, '0')).join(':');
+  start.disabled = true;
+  start.textContent = seconds ? 'Chrono en cours' : 'Temps écoulé';
+}
+
+function normalize(value) {
+  return value.trim().toLowerCase().normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ');
+}
+
+for (const mission of missions) {
+  const id = mission.dataset.id;
+  const form = document.createElement('form');
+  form.innerHTML = `
+    <label for="answer-${id}"></label>
+    <div class="row"><input id="answer-${id}" type="text" required autocomplete="off">
+    <button type="submit">Valider le flag</button></div>
+    <output role="status"></output>`;
+  form.querySelector('label').textContent = mission.querySelector('.question').textContent;
+  mission.querySelector('.question').replaceWith(form);
+  const input = form.querySelector('input');
+  const output = form.querySelector('output');
+  if (state.solved[id]) output.textContent = answers[id].flag;
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (answers[id].accepted.includes(normalize(input.value))) {
+      state.solved[id] = true;
+      persist();
+      updateProgress();
+      output.textContent = answers[id].flag;
+      output.dataset.invalid = 'false';
+    } else {
+      output.textContent = state.solved[id] ? answers[id].flag : 'Réponse non validée. Vérifie ton observation.';
+      output.dataset.invalid = String(!state.solved[id]);
+    }
+  });
+
+  const notesLabel = document.createElement('label');
+  notesLabel.htmlFor = 'notes-' + id;
+  notesLabel.textContent = 'Résultats et preuves';
+  const notes = document.createElement('textarea');
+  notes.id = notesLabel.htmlFor;
+  notes.value = state.notes[id] || '';
+  notes.addEventListener('input', () => {
+    state.notes[id] = notes.value;
+    persist();
+  });
+  mission.append(notesLabel, notes);
+}
+
+start.addEventListener('click', () => {
+  if (state.startedAt) return;
+  state.startedAt = Date.now();
+  persist();
+  updateTime();
+});
+
+document.querySelector('#export').addEventListener('click', () => {
+  const lines = ['# ACME · Validation des missions', '', 'Flags validés · ' + progress.textContent, ''];
+  for (const mission of missions) {
+    const id = mission.dataset.id;
+    lines.push('## ' + mission.querySelector('h2').textContent, '',
+      state.solved[id] ? answers[id].flag : 'Flag à valider', '',
+      state.notes[id] || 'Réponse à compléter.', '');
+  }
+  const url = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'rapport_examen_securite.md';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+updateProgress();
+updateTime();
+setInterval(updateTime, 250);
+</script>
+</body>
+</html>

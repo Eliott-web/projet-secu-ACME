@@ -1,0 +1,21 @@
+# Extrait anonymisé de l’inventaire ACME
+Nmap scan report for 192.0.2.10
+Host is up.
+PORT     STATE  SERVICE     VERSION
+80/tcp   open   http        Apache httpd
+443/tcp  open   ssl/http    Apache httpd
+8080/tcp closed http-proxy
+
+Nmap scan report for 192.0.2.20
+Host is up.
+PORT     STATE    SERVICE VERSION
+22/tcp   open     ssh     OpenSSH
+443/tcp  filtered https
+8443/tcp open     ssl/http nginx
+
+Nmap scan report for 192.0.2.30
+Host is up.
+PORT     STATE    SERVICE VERSION
+53/tcp   open     domain  dnsmasq
+443/tcp  filtered https
+# Nmap done

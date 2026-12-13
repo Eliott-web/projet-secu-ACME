@@ -1,0 +1,42 @@
+[
+  {
+    "case": "A1",
+    "session": "Alice",
+    "owner": "Alice",
+    "panier": 17,
+    "status": 200,
+    "contenu": true
+  },
+  {
+    "case": "A2",
+    "session": "Alice",
+    "owner": "Noe",
+    "panier": 28,
+    "status": 200,
+    "contenu": true
+  },
+  {
+    "case": "A3",
+    "session": null,
+    "owner": "Alice",
+    "panier": 17,
+    "status": 401,
+    "contenu": false
+  },
+  {
+    "case": "A4",
+    "session": "Noe",
+    "owner": "Noe",
+    "panier": 28,
+    "status": 200,
+    "contenu": true
+  },
+  {
+    "case": "A5",
+    "session": "Noe",
+    "owner": "Alice",
+    "panier": 17,
+    "status": 403,
+    "contenu": false
+  }
+]
